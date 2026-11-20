@@ -1,0 +1,17 @@
+# Per My Last
+
+> Per My Last is a menu bar app for Mac that helps you reply to a message or email, or write something new, so you sound like yourself at your best. Select text, press a shortcut, and get a calm, clear rewrite. Use your own Claude API key or free monthly credits. The text you select is never stored.
+
+## Pages
+
+- [Home](https://permylast.app/): What the app does and how to join the waitlist
+- [Features](https://permylast.app/features): How selecting text and pressing a shortcut works
+- [Pricing](https://permylast.app/pricing): Free monthly credits, Pro, and Lifetime with your own API key
+- [Privacy](https://permylast.app/privacy): What is collected, what is never stored, and how to delete your data
+
+## Vietnamese
+
+- [Trang chủ](https://permylast.app/vi/)
+- [Tính năng](https://permylast.app/vi/features)
+- [Giá](https://permylast.app/vi/pricing)
+- [Quyền riêng tư](https://permylast.app/vi/privacy)
