@@ -443,8 +443,13 @@ final class AppModel {
         Task { @MainActor in
             if let selection = await Self.copySelection() {
                 open(with: selection, source: .selection)
-            } else if let text = NSPasteboard.general.string(forType: .string) {
+            } else if let text = NSPasteboard.general.string(forType: .string),
+                      !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 open(with: text, source: .clipboard)
+            } else {
+                // Nothing selected and no usable clipboard text: still open the app so the user can type or paste.
+                WindowCoordinator.shared.showPopup()
+                focusToken += 1
             }
         }
     }
