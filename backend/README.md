@@ -8,7 +8,7 @@ the Claude proxy (`POST /v1/run`), rate limits, `GET /v1/me` and `GET /v1/templa
 
 | Path | What |
 |---|---|
-| `config.ts` | All config values (PRD section 11): Free monthly credits (21), upgrade tiers, Pro allowance, caps, token lifetimes |
+| `config.ts` | All config values (PRD section 11): Free monthly credits (888), upgrade tiers, Pro allowance, caps, token lifetimes |
 | `migrations/` | D1 schema (the PRD's six tables plus `users` and `refresh_tokens`) and the seeded templates |
 | `src/plans.ts` | Plan resolution and monthly-period maths (pure functions) |
 | `src/metering.ts` | `consumeRun`, `refundRun`, `commitRun`: the limit check is part of the write, one D1 batch per operation |
@@ -81,7 +81,7 @@ Purchases made with Xcode's local StoreKit configuration are signed by a local t
 
 **Sign in with Apple token revocation (needed before App Store submission).** Apple requires the token to be revoked when an account is deleted. 1) In the developer portal create a Key with Sign in with Apple enabled (Keys, then your app id as the primary). Note the Key ID and your Team ID and download the `.p8` once. 2) Put the two ids in `wrangler.jsonc` (`APPLE_TEAM_ID`, `APPLE_KEY_ID`) and run `npx wrangler secret put APPLE_PRIVATE_KEY < AuthKey_XXXX.p8`. 3) Deploy. From then on the app's sign-in sends Apple's authorization code, the Worker keeps the refresh token it yields (`users.apple_refresh_token`), and `DELETE /v1/account` revokes it. Without the key nothing changes. Accounts that signed in before this was set up have no stored token, so their revocation is skipped.
 
-**Prices (USD, assuming dollars).** Power user / `lifetime_byok` $40; `lifetime_upgrade_1` $20; `lifetime_upgrade_2` $10; `lifetime_upgrade_3` $5 (and stays at $5 after that). Pro prices are not set yet.
+**Prices (USD, assuming dollars; match website/pricing.html).** Power user / `lifetime_byok` $14.88; `lifetime_upgrade_1` $7.44; `lifetime_upgrade_2` $3.72; `lifetime_upgrade_3` $1.86 (and stays at $1.86 after that). Pro launch prices, until 31 Dec 2026: `pro_monthly` $0.88, `pro_yearly` $8.88; the regular prices are $1 and $12. Check that each price exists as a price point in App Store Connect and adjust the products if one does not.
 
 **Before launch:** set `APPSTORE_ENVIRONMENTS` back to `"Production"`, then set `AppConfig.paymentsLiveInRelease = true` (this is what makes an own key require Lifetime).
 
@@ -95,7 +95,7 @@ Purchases made with Xcode's local StoreKit configuration are signed by a local t
 - **Test payments cannot unlock production.** App Store sandbox transactions are ignored unless the deployment opts in.
 
 - **No row-level security.** Clients never reach D1; the Worker does, and scopes every query to the user id in a verified token.
-- **Metering.** Resolution order: active Pro, then Lifetime, then Free (once this Mac is claimed; 21 credits per calendar-style month from sign-up), else none.
+- **Metering.** Resolution order: active Pro, then Lifetime, then Free (once this Mac is claimed; 888 credits per calendar-style month from sign-up), else none.
   `consumeRun` errors: `byok_required`, `quota_exhausted`, `free_credits_exhausted`, `no_entitlement`;
   `/v1/run` (Phase 3) maps them to the PRD's HTTP codes. `commitRun` is an addition: it stops a late refund taking back a delivered run.
 - **Pro periods** count monthly from the entitlement's `starts_at`, yearly plans too. Webhooks (Phase 4) must upsert by

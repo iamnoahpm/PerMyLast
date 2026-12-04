@@ -50,13 +50,13 @@ beforeEach(() => { clock = Date.now(); sent.length = 0; });
 describe("POST /v1/trial/start (claims the Free plan's monthly credits, AC-5)", () => {
   const hash = (c: string) => c.repeat(64);
 
-  it("gives 21 credits a month, and is idempotent", async () => {
+  it("gives 888 credits a month, and is idempotent", async () => {
     const u = await newUser(false);
     expect((await (await call("/v1/me", { user: u, method: "GET" })).json<{ plan: string }>()).plan).toBe("none");
     const first = await call("/v1/trial/start", { user: u, body: { install_id_hash: hash("a") } });
     expect(first.status).toBe(200);
     const body = await first.json<{ plan: string; period_end: string; runs_allowance: number }>();
-    expect(body).toMatchObject({ plan: "free", runs_allowance: 21 });
+    expect(body).toMatchObject({ plan: "free", runs_allowance: 888 });
     expect(Date.parse(body.period_end)).toBeGreaterThan(clock);
     const again = await (await call("/v1/trial/start", { user: u, body: { install_id_hash: hash("a") } })).json<typeof body>();
     expect(again.period_end).toBe(body.period_end);
@@ -250,14 +250,17 @@ describe("POST /v1/run (AC-2, AC-3, AC-4)", () => {
     let called = 0;
     upstream = async () => { called++; return okStream()(); };
     const out = await withFree();
-    for (let i = 0; i < config.FREE_MONTHLY_CREDITS; i++) { await (await run(out)).text(); await settle(); clock += 4000; }
+    // Use one run, skip ahead to the last credit and use that too, rather than making every run.
+    await (await run(out)).text(); await settle(); clock += 4000;
+    await testEnv.DB.prepare("UPDATE usage_periods SET used = allowance - 1 WHERE user_id = ?").bind(out).run();
+    await (await run(out)).text(); await settle(); clock += 4000;
     const x = await run(out);
     expect(x.status).toBe(402);
     expect((await x.json<{ error: { code: string } }>()).error.code).toBe("free_credits_exhausted");
 
     const none = await run(await newUser(false));
     expect((await none.json<{ error: { code: string } }>()).error.code).toBe("no_entitlement");
-    expect(called).toBe(config.FREE_MONTHLY_CREDITS);
+    expect(called).toBe(2);
   });
 
   it("Lifetime-only users get byok_required, and Pro hits quota_exhausted", async () => {

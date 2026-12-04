@@ -2,7 +2,7 @@
 // Values marked "placeholder" are the PRD's suggestions; set them from measured cost in Phase 3.
 export const config = {
   /** Credits (one credit = one prompt run) the Free plan renews with every month. */
-  FREE_MONTHLY_CREDITS: 21,
+  FREE_MONTHLY_CREDITS: 888,
   /** Runs per month for Pro (monthly and yearly). */
   PRO_MONTHLY_RUNS: 1000,
 
