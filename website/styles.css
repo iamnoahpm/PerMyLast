@@ -1042,3 +1042,21 @@ a.lang-menu__item:hover { background: var(--bg-sunken); color: var(--fg); }
 .page--v4 .prose p, .page--v4 .prose li { line-height: 1.6; }
 .page--v4 .account__msg { font-size: 1.0625rem; line-height: 1.6; }
 .page--v4 :is(.faq, .plans) :is(h2, h3) { text-wrap: balance; }
+
+/* Waitlist dialog */
+.waitlist { width: min(420px, calc(100vw - 32px)); margin: auto; padding: 32px 28px 24px; border: 1px solid #2a2a2e; border-radius: 16px; background: #141416; color: #fff; text-align: left; }
+.waitlist::backdrop { background: rgba(0,0,0,.7); }
+.waitlist h2 { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.25; }
+.waitlist p { margin: 0 0 18px; color: #a6a9ae; }
+.waitlist form { display: grid; gap: 10px; }
+.waitlist form[hidden] { display: none; }
+.waitlist label { font-size: .875rem; font-weight: 600; }
+.waitlist input { font: inherit; padding: 13px 15px; border: 1px solid #3f3f46; border-radius: 12px; background: #0a0a0a; color: #fff; }
+.waitlist input:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.waitlist form .btn { justify-content: center; background: #fff; color: #17171a; }
+.waitlist .btn:disabled { opacity: .6; cursor: default; }
+.waitlist .waitlist__trap { position: absolute; left: -9999px; }
+.waitlist__status { margin: 12px 0 !important; color: #fff !important; }
+.waitlist__status:empty { display: none; }
+.waitlist__close { position: absolute; top: 12px; right: 12px; border: 0; background: none; color: #a6a9ae; font-size: 1rem; cursor: pointer; padding: 6px; }
+.waitlist__privacy { display: inline-block; margin-top: 14px; font-size: .8125rem; color: #a6a9ae; }

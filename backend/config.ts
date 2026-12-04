@@ -40,6 +40,11 @@ export const config = {
   /** Codes sent to one address per 15 minutes. */
   EMAIL_CODES_PER_WINDOW: 3,
 
+  /** New waitlist addresses accepted from one IP per hour. */
+  WAITLIST_PER_IP_PER_HOUR: 10,
+  /** Websites allowed to call the waitlist from a browser. */
+  WEB_ORIGINS: ["https://permylast.app", "https://www.permylast.app", "http://localhost:8788"] as readonly string[],
+
   /** Bundle id the App Store transactions must belong to. */
   BUNDLE_ID: "app.permylast",
   /** Months of updates a Power user (lifetime) purchase or upgrade buys. */

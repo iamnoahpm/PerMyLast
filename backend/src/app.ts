@@ -1,3 +1,5 @@
+import { config } from "../config.ts";
+import { joinWaitlist } from "./waitlist.ts";
 import { takeRateSlot } from "./limits.ts";
 import { authenticate, refreshSession, signInWithProvider, type Provider } from "./auth.ts";
 import { normalizeEmail, requestEmailCode, verifyEmailCode } from "./emailAuth.ts";
@@ -39,12 +41,32 @@ function appStoreFailure(error: AppStoreError): Response {
   return error.code === "wrong_account" ? fail(409, error.code, error.message) : fail(400, error.code, error.message);
 }
 
+function corsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get("origin");
+  if (!origin || !config.WEB_ORIGINS.includes(origin)) return {};
+  return { "access-control-allow-origin": origin, "access-control-allow-methods": "POST", "access-control-allow-headers": "content-type", vary: "origin" };
+}
+
+async function handleWaitlist(req: Request, env: Env, deps: Deps): Promise<Response> {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(req) });
+  const result = await joinWaitlist(env, await readJson(req, 2_000), req.headers.get("cf-connecting-ip") ?? "unknown", deps.now());
+  const res = result.ok
+    ? json({ ok: true })
+    : result.reason === "too_many"
+      ? fail(429, "rate_limited", "Too many sign-ups from here. Try again later.")
+      : fail(400, "bad_request", "A valid email address is required.");
+  for (const [name, value] of Object.entries(corsHeaders(req))) res.headers.set(name, value);
+  return res;
+}
+
 /** Every request the Worker serves. Paths follow the PRD (section 5). */
 export async function handleRequest(req: Request, env: Env, deps: Deps = defaultDeps, ctx: ExecutionContext = noContext): Promise<Response> {
   const url = new URL(req.url);
   const route = `${req.method} ${url.pathname}`;
   try {
     if (!env.JWT_SECRET) return fail(500, "internal_error", "The server is not configured.");
+
+    if (url.pathname === "/v1/waitlist" && (req.method === "POST" || req.method === "OPTIONS")) return await handleWaitlist(req, env, deps);
 
     switch (route) {
       case "GET /v1/me": {
@@ -156,7 +178,7 @@ export async function handleRequest(req: Request, env: Env, deps: Deps = default
       }
     }
 
-    const known = ["/v1/purchases/storekit", "/webhooks/appstore", "/v1/me", "/v1/templates", "/v1/run", "/v1/events", "/v1/feedback", "/v1/trial/start", "/v1/account", "/v1/auth/apple", "/v1/auth/google", "/v1/auth/refresh",
+    const known = ["/v1/purchases/storekit", "/webhooks/appstore", "/v1/me", "/v1/templates", "/v1/run", "/v1/events", "/v1/feedback", "/v1/waitlist", "/v1/trial/start", "/v1/account", "/v1/auth/apple", "/v1/auth/google", "/v1/auth/refresh",
       "/v1/auth/email/request", "/v1/auth/email/verify"];
     return known.includes(url.pathname) ? fail(405, "method_not_allowed", "Method not allowed.") : fail(404, "not_found", "Not found.");
   } catch (error) {

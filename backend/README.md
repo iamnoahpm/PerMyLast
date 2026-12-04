@@ -31,6 +31,7 @@ the Claude proxy (`POST /v1/run`), rate limits, `GET /v1/me` and `GET /v1/templa
 | `POST /v1/auth/email/verify` | `{email, code}` | session; the code works once, for 10 minutes, and locks after 5 wrong guesses |
 | `POST /v1/trial/start` | `{install_id_hash}` (Bearer) | `{plan, period_end, runs_allowance}`; idempotent; `409 install_already_used` for a second account on the same Mac (route name kept for installed apps) |
 | `POST /v1/events` | `{install_id_hash, app_version?, events: [{name, at?, props?}]}` | Anonymous onboarding funnel events (no sign-in). Only allowlisted names (`src/events.ts`), at most 20 per request and 500 per install. `400` for anything else, `429` past the cap |
+| `POST /v1/waitlist` | `{email, lang?}` | `{ok: true}`; website sign-up, no sign-in, capped per IP. List: `npx wrangler d1 execute permylast --remote --command "SELECT email, lang, datetime(created_at/1000,'unixepoch') FROM waitlist ORDER BY created_at"` |
 | `POST /v1/run` | `{template_id, variables}` (Bearer) | SSE: `delta` events `{text}`, then `done` `{runs_remaining}`; or `error` `{code, message}` |
 | `POST /v1/purchases/storekit` | `{signed_transaction}` (Bearer) | Verifies the Apple-signed transaction and grants the plan; returns the `/v1/me` body. Used after a purchase and for Restore |
 | `POST /webhooks/appstore` | `{signedPayload}` (App Store Server Notification V2) | Verifies the JWS chain, then applies renewals, refunds, grace periods |
