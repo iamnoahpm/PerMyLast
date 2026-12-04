@@ -68,7 +68,7 @@
           <a class="lang-menu__item" href="/vi/privacy" hreflang="vi"><span>Vietnamese</span><span class="lang-menu__code">VI</span></a>
         </div>
       </details>
-        <a class="btn btn--primary nav__download" href="mailto:hello@permylast.app?subject=Join%20the%20Per%20My%20Last%20waitlist&body=Hi%2C%0D%0A%0D%0APlease%20add%20me%20to%20the%20Per%20My%20Last%20waitlist.%20I%27d%20like%20to%20hear%20when%20the%20Mac%20app%20launches.%0D%0A%0D%0AThanks%21" data-ga="click_waitlist">Join waitlist</a>
+        <a class="btn btn--primary nav__download" href="#waitlist" data-waitlist data-ga="click_waitlist">Join waitlist</a>
       </div>
     </div>
   </div>
@@ -118,7 +118,7 @@
 </ul>
 <p>Shared runs are stored with a one-way hash of a random install ID, not with your name, email, account or API key. Because nothing links a shared run to you, <strong>we cannot find it later to delete it</strong>. If it might contain private details, edit them out or choose “No thanks”. We use shared runs only to improve the prompts, models and quality of Per My Last.</p></section>
 <section class="prose__block"><h2>This website</h2>
-<p>This website uses Google Analytics and Microsoft Clarity to count visits and see how pages are used (clicks, scrolling, and anonymised session recordings), which set cookies in your browser. On English pages, your browser also asks <code>ipapi.co</code> for your approximate country so we can offer the Vietnamese version; we do not store the result. The account page signs you in with a one-time code sent to your email.</p></section>
+<p>This website uses Google Analytics and Microsoft Clarity to count visits and see how pages are used (clicks, scrolling, and anonymised session recordings), which set cookies in your browser. On English pages, your browser also asks <code>ipapi.co</code> for your approximate country so we can offer the Vietnamese version; we do not store the result. If you join the waitlist, we store your email address, the page language, the date and a one-way hash of your IP address (to limit abuse), and use the email only to tell you about the launch. Ask us at <a href="mailto:hello@permylast.app">hello@permylast.app</a> to be removed. The account page signs you in with a one-time code sent to your email.</p></section>
 <section class="prose__block"><h2>Who else handles data</h2>
 <ul>
 <li><strong>Anthropic</strong> processes requests sent to Claude.</li>
@@ -158,5 +158,6 @@
 </script>
 
 <script src="lang-menu.js"></script>
+<script src="waitlist.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ GROUP BY user_id ORDER BY input_tokens + output_tokens DESC LIMIT 20;
 -- Failures by status (refunded runs cost nothing to the user but may cost you).
 SELECT status, COUNT(*) AS n FROM usage_events GROUP BY status;
 
--- Free usage: monthly free periods used so far, average credits used, and how many hit the 21-credit cap.
+-- Free usage: monthly free periods used so far, average credits used, and how many hit the 888-credit cap.
 SELECT COUNT(*) AS free_periods, ROUND(AVG(used), 1) AS avg_credits_used, SUM(used = allowance) AS fully_used
 FROM usage_periods WHERE kind = 'free';
 

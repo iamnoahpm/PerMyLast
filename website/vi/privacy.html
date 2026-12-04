@@ -68,7 +68,7 @@
           <span class="lang-menu__item is-current" aria-current="true"><span>Tiếng Việt</span><span class="lang-menu__code">VI</span><svg class="lang-menu__check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
       </details>
-        <a class="btn btn--primary nav__download" href="mailto:hello@permylast.app?subject=%C4%90%C4%83ng%20k%C3%BD%20danh%20s%C3%A1ch%20ch%E1%BB%9D%20Per%20My%20Last&body=Xin%20ch%C3%A0o%2C%0D%0A%0D%0AH%C3%A3y%20th%C3%AAm%20m%C3%ACnh%20v%C3%A0o%20danh%20s%C3%A1ch%20ch%E1%BB%9D%20c%E1%BB%A7a%20Per%20My%20Last.%20M%C3%ACnh%20mu%E1%BB%91n%20%C4%91%C6%B0%E1%BB%A3c%20b%C3%A1o%20khi%20%E1%BB%A9ng%20d%E1%BB%A5ng%20cho%20Mac%20ra%20m%E1%BA%AFt.%0D%0A%0D%0AC%E1%BA%A3m%20%C6%A1n%21" data-ga="click_waitlist">Danh sách chờ</a>
+        <a class="btn btn--primary nav__download" href="#waitlist" data-waitlist data-ga="click_waitlist">Danh sách chờ</a>
       </div>
     </div>
   </div>
@@ -119,6 +119,8 @@
 <p>Lượt chạy được chia sẻ được lưu cùng mã băm một chiều của ID cài đặt ngẫu nhiên, không kèm tên, email, tài khoản hay API key của bạn. Vì không có gì liên kết lượt chạy đó với bạn, <strong>chúng tôi không thể tìm lại để xóa nó</strong>. Nếu nó có thể chứa thông tin riêng tư, hãy xóa phần đó đi hoặc chọn “Không, cảm ơn”. Chúng tôi chỉ dùng các lượt chạy được chia sẻ để cải thiện prompt, mô hình và chất lượng của Per My Last.</p></section>
 <section class="prose__block"><h2>Trang web này</h2>
 <p>Trang web này dùng Google Analytics và Microsoft Clarity để đếm lượt truy cập và xem cách các trang được sử dụng (nhấp chuột, cuộn trang và bản ghi phiên đã ẩn danh), các công cụ này đặt cookie trong trình duyệt của bạn. Ở các trang tiếng Anh, trình duyệt của bạn còn hỏi <code>ipapi.co</code> quốc gia gần đúng của bạn để chúng tôi gợi ý bản tiếng Việt; chúng tôi không lưu kết quả. Trang tài khoản đăng nhập bằng mã dùng một lần gửi tới email của bạn.</p></section>
+<section class="prose__block"><h2>Danh sách chờ</h2>
+<p>Khi bạn tham gia danh sách chờ, chúng tôi lưu email, ngôn ngữ của trang, ngày đăng ký và mã băm một chiều của địa chỉ IP (để chống lạm dụng), và chỉ dùng email để báo tin ra mắt. Muốn được xóa, hãy viết cho <a href="mailto:hello@permylast.app">hello@permylast.app</a>.</p></section>
 <section class="prose__block"><h2>Ai khác xử lý dữ liệu</h2>
 <ul>
 <li><strong>Anthropic</strong> xử lý các yêu cầu gửi tới Claude.</li>
@@ -158,5 +160,6 @@
 </script>
 
 <script src="../lang-menu.js"></script>
+<script src="../waitlist.js"></script>
 </body>
 </html>

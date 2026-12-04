@@ -21,7 +21,7 @@ describe("GET /v1/me", () => {
         const res = await call("/v1/me", { user: u });
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("no-store");
-    expect(await res.json()).toMatchObject({ plan: "free", runs_used: 0, runs_allowance: 21, owns_lifetime: false, next_upgrade_tier: null });
+    expect(await res.json()).toMatchObject({ plan: "free", runs_used: 0, runs_allowance: 888, owns_lifetime: false, next_upgrade_tier: null });
   });
 
   it("an account that has not claimed its Mac has no plan yet", async () => {
